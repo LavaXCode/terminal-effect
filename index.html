@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JK Terminal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --violet:#3D155F;
+    --rose:#DF678C;
+    --lift:#8C5AAD;
+    --shadow:#B5A8C4;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffffff;
+    font-family:'JetBrains Mono', monospace;
+    padding:40px;
+}
+
+.terminal{
+    width:700px;
+    max-width:100%;
+
+    background:#ffffff;
+    border:1px solid rgba(61,21,95,.12);
+    border-radius:24px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 30px 80px rgba(61,21,95,.08),
+        0 8px 24px rgba(61,21,95,.04);
+}
+
+.terminal-header{
+    height:54px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:0 20px;
+
+    border-bottom:1px solid rgba(61,21,95,.08);
+    background:rgba(61,21,95,.02);
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.dot.red{
+    background:#DF678C;
+}
+
+.dot.yellow{
+    background:#C18AE0;
+}
+
+.dot.green{
+    background:#3D155F;
+}
+
+.terminal-body{
+    padding:28px;
+}
+
+.line{
+    color:var(--violet);
+    font-size:17px;
+    line-height:2.1;
+    font-weight:500;
+}
+
+.prompt{
+    color:var(--rose);
+    margin-right:8px;
+}
+
+.active-line{
+    display:flex;
+    align-items:center;
+}
+
+/* EXACT LAYERED CURSOR */
+
+.cursor{
+    position:relative;
+    display:inline-block;
+
+    width:9.6px;
+    height:17.6px;
+
+    margin-left:4.8px;
+
+    animation:blink 1s infinite;
+}
+
+.cursor::before{
+    content:"";
+    position:absolute;
+
+    width:9.6px;
+    height:17.6px;
+
+    background:var(--rose);
+
+    left:0;
+    top:0;
+}
+
+.cursor::after{
+    content:"";
+    position:absolute;
+
+    width:5.6px;
+    height:12.8px;
+
+    background:var(--violet);
+
+    left:0;
+    top:4.8px;
+}
+
+.cursor-shadow{
+    position:absolute;
+
+    width:5.6px;
+    height:4px;
+
+    background:var(--shadow);
+
+    left:0;
+    bottom:-4px;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="terminal">
+
+    <div class="terminal-header">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+    </div>
+
+    <div class="terminal-body">
+
+        <div class="line">
+            <span class="prompt">$</span>
+            initializing_jasper_core...
+        </div>
+
+        <div class="line">
+            <span class="prompt">$</span>
+            status: operational
+        </div>
+
+        <div class="line">
+            <span class="prompt">$</span>
+            active_projects: 37
+        </div>
+
+        <div class="line">
+            <span class="prompt">$</span>
+            deployment_health: 100%
+        </div>
+
+        <div class="line active-line">
+            <span class="prompt">$</span>
+            rendering_excellence
+
+            <span class="cursor">
+                <span class="cursor-shadow"></span>
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
